@@ -73,7 +73,7 @@
   radioOutput.write(1,turningValue);
 
   radioOutput.write(6,shiftValue);
-  **
+  **Example**
 
 The radio communications via PulsePosition is one of the most vital portions of marketing bot code and is necessary for the creation of any new modules. 
 
