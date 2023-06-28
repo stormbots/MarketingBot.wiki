@@ -4,7 +4,7 @@
   
   Mark was built with the idea of modularity at its core. The chassis can accept multiple different "modules" on the flat top. As of the writing of this  there was one module, a pneumatic T-shirt cannon. To facilitate this modularity Mark does not use the standard FRC RoboRio as a control board. Instead it uses two [Teensy 3.2](https://www.pjrc.com/store/teensy32.html) microcontrollers available from PJRC. Additionally, Mark uses radio Pulse-Position Modulation communication and a RC controller rather than the standard FRC computer and controller setup. This controller setup was chosen for its ease of transport and use compared to a bulky computer. Because of this radically different control schema programming for Mark is remarkably different compared to programming for any other bot.
   
-  Because of this difference in control scheme Mark utilizes C++ rather than Java as its programming language. The code is divided into Arduino files for each module and one for the chassis. These files are completely independent aside from the radio communication allowing for the easy swap of modules. Each module and the chassis share some common features. All programs will need to utilize both the pulse position and EllapsedMillis libraries. The pulse position library allows for radio communication from the robot to the controller. EllapsedMillis is used for the heartbeat of the teensy controller, a led which turns on and off at one second intervals. This led shows that the teensy is operating nominally and is receiving power. All code other than that pertaining to these two libraries will be module specific.
+  Because of this difference in control scheme Mark utilizes C++ rather than Java as its programming language. The code is divided into Arduino files for each module and one for the chassis. These files are completely independent aside from the radio communication allowing for the easy swap of modules. Each module and the chassis share some common features. All programs will need to utilize both the pulse position and ElapsedMillis libraries. The pulse position library allows for radio communication from the robot to the controller. ElapsedMillis is used for the heartbeat of the teensy controller, a led which turns on and off at one second intervals. This led shows that the teensy is operating nominally and is receiving power. All code other than that pertaining to these two libraries will be module specific.
 
 # Radio Communication 
 
@@ -77,8 +77,25 @@
 
 The radio communications via PulsePosition is one of the most vital portions of marketing bot code and is necessary for the creation of any new modules. 
 
-# EllapsedMillis and Heartbeats
+# ElapsedMillis and Heartbeats
 
+ Another library that all future modules will need to use is the elapsedMillis library. This library acts as a resettable timer and is ubiquitously used in MarketingBot code for the heartbeat on the Teensy. This "heartbeat" is an on-board LED flickering on and off to indicate that the code and the hardware is functioning properly. 
+
+ This heartbeat is created by declaring an elapsedMillis variable, usually named heartbeat at the beginning of the code. We also define a pin on the teensy for the on board led that we will then write to. Next, in the setup portion of code, we set whatever pin we assigned to the LED to output mode:
+
+**Example**
+ pinMode(13,OUTPUT);
+**Example**
+
+Then in the main loop we check if the heartbeat has reached 1000. If it has, heartbeat=0 and:
+
+**Example**
+
+digitalWrite(BUILT_IN_LED, !digitalRead(BUILT_IN_LED)
+
+**Example**
+
+ This causes the LED to blink on and off once a second. elapsedMillis, as the name implies, counts milliseconds so 1000 is equivalent to one second. Overall, this creates an easy way to see if a module is functioning and detect both code and electrical faults.
 
 
 
