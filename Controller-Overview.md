@@ -1,5 +1,8 @@
 ## Transmitter Setup
 
+
+***DO NOT USE A CONTROLLER THAT HAS NOT BEEN PROPERLY CONFIGURED. IMPROPER CONFIGURATION MAY CREATE A SAFETY HAZARD***
+
 This documentation details the configuration of a FlySky FS-i6X flight controller. 
 
 This documentation is intended to be used in the case of loss or damage to the original
