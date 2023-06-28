@@ -11,21 +11,28 @@
   The radio communication is one of the most important and most complex parts of the marketing bot code. The code must communicate from the controller to the chassis, and the chassis to whatever module. This is done through the [Pulse Position](https://www.pjrc.com/teensy/td_libs_PulsePosition.html) library. First you need to declare a radio input pin and a radio output pin for the Teensy microcontroller. 
   
   **Example**
+
   #define RADIO_IN_PIN 22 //22 is an example of a port on the teensy 
+
   #define RADIO_OUT_PIN 23 
+
   **Example**
   
   Next, you must create a variable for the input and output of the radio. One thing to note is that you don't need a output in the code for a module as it doesn't communicate *to* anywhere, it only receives signals from the chassis.
   
   **Example**
+
   PulsePositionOutput radioOutput;
+
   PulsePositionInput radioInput;
+
   **Example**
   
   Then, in the setup portion of the file you must instruct the library to begin transmitting on the input and output channels. 
   
   **Example**
   radioOutput.begin(RADIO_OUT_PIN);
+
   radioInput.begin(RADIO_IN_PIN);
   **Example**
   
@@ -33,6 +40,7 @@
   
   **Example**
   float turningValue= radioInput.read(1); 
+
   float shiftValue = radioInput.read(7);
   **Example**
 
@@ -51,6 +59,7 @@
   if(radioInput.available() < 8){
     return;
   }
+
   for(int i=1;i<=8; i++){
     radioOutput.write(i,radioInput.read(i));
   }
@@ -60,7 +69,9 @@
 
   **Example**
   radioOutput.write(2,throttleValue);
+
   radioOutput.write(1,turningValue);
+
   radioOutput.write(6,shiftValue);
   **
 
