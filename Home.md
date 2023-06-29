@@ -7,7 +7,7 @@ The Stormbots Marketing Bot (Mark, for short) is a bot designed for use outside 
 
 
 # Development details
-[Code Overview])https://github.com/stormbots/MarketingBot/wiki/Marketing-Bot-Overview): Summary of the code and libraries used.
+[Code Overview](https://github.com/stormbots/MarketingBot/wiki/Marketing-Bot-Overview): Summary of the code and libraries used.
 
 [TShirt Cannon Control Logic](https://github.com/stormbots/MarketingBot/wiki/TShirt-Cannon-Control-Logic): How the T-shirt cannon works, it's code, and process diagrams.
 
