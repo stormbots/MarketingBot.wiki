@@ -54,4 +54,10 @@ RELOAD_UNLOCKED --> RELOAD_LOCKED;
 RELOAD_LOCKED --> PRESSURIZING
 ```
 
+## Cannon Angle
 
+The cannon angle operates independently outside of the state machine, since it's motion does not meaningfully impact the other processes.
+
+The cannon's angle is determined by the joystick position: Up represents the max angle, down represents the minimum angle. This is handled by a small PID controller, which simply tracks to the appropriate position. 
+
+However, on initial power on, the joystick may not match the robot's current position. In order to avoid surprising the driver with unexpected motions, the robot simply refuses to adjust the cannon angle until the joystick matches the relative position. 
