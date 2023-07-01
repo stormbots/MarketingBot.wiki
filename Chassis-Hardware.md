@@ -54,7 +54,6 @@ subgraph moduleconnector
     ModularConnector[[Connector to\nTop Module]]
 
     ModuleValve --> ModularConnector
-    radioout --> ModularConnector
     breaker-->ModularConnector
 end
 
