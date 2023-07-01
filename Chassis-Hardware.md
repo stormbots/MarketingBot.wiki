@@ -30,11 +30,11 @@ end
 
 subgraph pnuematics90 ["Pnuematic Routing (120psi)"]
     direction LR
-    Compressor -.-> tank([Pressure Tank])
+    Compressor -.-> Tank([Pressure Tank])
 
-    tank -.-> Regulator(60PSI Regulator)
-    tank -.-> dumpvalve[Dump Valve]
-    tank -.-> gauge[Pressure Gauge]
+    Tank -.-> Regulator(60PSI)
+    Tank -.-> dumpvalve[Dump Valve]
+    Tank -.-> gauge[Pressure Gauge]
 end
 
 subgraph pnuematics60 ["Pnuematic Routing (60psi)"]
@@ -47,33 +47,33 @@ subgraph pnuematics60 ["Pnuematic Routing (60psi)"]
     %%shiftSolenoidLeft ==> LeftWheel
     %%shiftSolenoidRight ==> RightWheel
 
-    regulator-.->modulevalve[Module Valve]
+    Regulator-.->ModuleValve[Module Valve]
 end
 
 subgraph moduleconnector
-    ModularConnector[[Connector to\ntop mudule]]
+    ModularConnector[[Connector to\nTop Module]]
 
-    modulevalve --> ModularConnector
+    ModuleValve --> ModularConnector
     radioout --> ModularConnector
     breaker-->ModularConnector
 end
 
 
 subgraph control [Control + Low Power Circuits]
-    controlboard[[Teensy Control Board]]
-    transciever[Radio Transciever]
+    ControlBoard[[Teensy Control Board]]
+    Transciever[Radio Transciever]
 
-    controlboard-->MD1
-    controlboard-->MD2
-    controlboard-->MD3
-    controlboard-->MD4
+    ControlBoard-->MD1
+    ControlBoard-->MD2
+    ControlBoard-->MD3
+    ControlBoard-->MD4
 
-    controlboard-- Radio Out --> ModularConnector
+    ControlBoard-- Radio Out --> ModularConnector
 
-    controlboard-->transciever
+    ControlBoard-->Transciever
 
     %% Not currently connected
-    %%controlboard ---x shiftervalve
+    %%ControlBoard ---x shiftervalve
 end
 
 ```
