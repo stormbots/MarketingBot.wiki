@@ -68,7 +68,7 @@ subgraph control [Control + Low Power Circuits]
     ControlBoard-->MD3
     ControlBoard-->MD4
 
-    ControlBoard-- Radio Out --> ModularConnector
+    ControlBoard--> radioout
 
     ControlBoard-->Transciever
 
