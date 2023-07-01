@@ -32,7 +32,7 @@ subgraph pnuematics90 ["Pnuematic Routing (120psi)"]
     direction LR
     Compressor -.-> tank([Pressure Tank])
 
-    tank -.-> Regulator(60PSI)
+    tank -.-> Regulator(60PSI Regulator)
     tank -.-> dumpvalve[Dump Valve]
     tank -.-> gauge[Pressure Gauge]
 end
