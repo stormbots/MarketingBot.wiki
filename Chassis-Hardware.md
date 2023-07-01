@@ -7,8 +7,8 @@ graph LR;
 subgraph power [Power Distribution]
     direction LR
 
-    Battery-->Breaker
-    Breaker-->PDP[Power\nDistribution\nPanel\n\n\n\n\n\n];
+    Battery-->breaker[Breaker]
+    breaker-->PDP[Power\nDistribution\nPanel\n\n\n\n\n\n];
 
     PDP-->|12V|Compressor;
 
@@ -68,7 +68,7 @@ subgraph control [Control + Low Power Circuits]
     ControlBoard-->MD3
     ControlBoard-->MD4
 
-    ControlBoard--> radioout
+    ControlBoard-- Radio Out --> ModularConnector
 
     ControlBoard-->Transciever
 
@@ -77,4 +77,3 @@ subgraph control [Control + Low Power Circuits]
 end
 
 ```
-
