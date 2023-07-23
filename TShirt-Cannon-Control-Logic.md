@@ -9,8 +9,8 @@ The T-shirt cannon has three basic states:
 ```mermaid
 graph TD
 
-IDLE-->FIRING-->IDLE
-IDLE-->LOADING-->IDLE
+IDLE<-->FIRING
+IDLE<-->LOADING
 
 ```
 The controller transitions between these three basic states. 
