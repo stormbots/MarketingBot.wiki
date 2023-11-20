@@ -2,6 +2,12 @@ Welcome to the MarketingBot wiki!
 
 The Stormbots Marketing Bot (Mark, for short) is a bot designed for use outside of normal FRC contexts, particularly events and assemblies.
 
+-------
+11/19/2023
+Remove this if anyone other than Dan ever works on this
+-Dylan Kopitzke
+-------
+
 # Operation instructions
 (in progress)
 
