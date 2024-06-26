@@ -83,3 +83,7 @@ pnuematics-->latchsolenoid
 
 
 ```
+
+Connector Hardware: https://www.phoenixcontact.com/en-in/products/cable-gland-with-bayonet-locking-hc-b-g-m32-plrbk-1407671
+
+https://www.phoenixcontact.com/en-us/products/housing-with-locking-latch-hc-evo-b16-hhfs-plbk-1407642
